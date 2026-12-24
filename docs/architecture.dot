@@ -1,0 +1,26 @@
+digraph Architecture {
+ graph [bgcolor="#F7F8FA", pad=.25, nodesep=.5, ranksep=.65, fontname="DejaVu Sans", label="MT5 execution infrastructure | component boundaries", labelloc=t, fontsize=18, fontcolor="#223345"];
+ node [shape=box, style="rounded,filled", color="#52687B", fillcolor="#E0EAF2", fontname="DejaVu Sans", fontsize=12, margin=".20,.12"];
+ edge [color="#637789", fontname="DejaVu Sans", fontsize=10, arrowsize=.75];
+ setup [label="Trade idea / scanner\nManual or approved automation"];
+ ui [label="Telegram + Python\nPer-account approval and controls"];
+ guard [label="Execution guard + bridge\nRevalidate, route, size",fillcolor="#E4EDE4"];
+ db [label="Supabase / PostgreSQL\nApprovals • queue • commands\nResults • account state",fillcolor="#F2E9D8"];
+ api [label="FastAPI\nAccount-scoped poll / reports"];
+ ea [label="MQL5 Expert Advisor\nBroker checks, submit, monitor"];
+ broker [label="MT5 broker / terminal\nOrders, deals, positions"];
+ notify [label="Notification worker\nPosition updates & journal",fillcolor="#E4EDE4"];
+ setup -> ui; ui -> guard [label="approval"]; guard -> db [label="eligible intent"];
+ db -> api [label="queued work"];
+ api -> ea [label="poll response"];
+ ea -> broker [dir=both,label="submit / evidence"];
+ ea -> api [label="result / snapshot",constraint=false];
+ api -> db [label="persist",constraint=false];
+ ui -> db [label="management commands",constraint=false];
+ db -> notify [label="stored state",constraint=false];
+ notify -> ui [label="operator feedback",constraint=false];
+ {rank=same;setup;ui}
+ {rank=same;guard;notify}
+ {rank=same;db;api}
+ {rank=same;ea;broker}
+}

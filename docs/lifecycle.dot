@@ -1,0 +1,32 @@
+digraph Lifecycle {
+ graph [bgcolor="#F7F8FA", pad=.25, nodesep=.35, ranksep=.55, fontname="DejaVu Sans", label="Order lifecycle | approval is not a fill", labelloc=t, fontsize=18, fontcolor="#223345"];
+ node [shape=box, style="rounded,filled", color="#52687B", fillcolor="#E0EAF2", fontname="DejaVu Sans", fontsize=12, margin=".18,.11"];
+ edge [color="#637789", fontname="DejaVu Sans", fontsize=10, arrowsize=.75];
+ approve [label="Account approval"];
+ check [label="Setup + risk recheck",fillcolor="#E4EDE4"];
+ blocked [label="Blocked / invalid / expired\nRecord reason",fillcolor="#F6E5E1"];
+ queue [label="Queued"];
+ claim [label="Claimed\nAccount-scoped poll"];
+ broker [label="EA broker submission"];
+ pending [label="Pending limit\nTicket received",fillcolor="#F2E9D8"];
+ fill [label="Filled\nExecution evidence",fillcolor="#E4EDE4"];
+ fail [label="Rejected / skipped",fillcolor="#F6E5E1"];
+ snap [label="Snapshots + position reports"];
+ manage [label="Separate management queue\nClose / SL / TP"];
+ close [label="Close / partial close evidence"];
+ approve -> check -> queue -> claim -> broker;
+ check -> blocked [label="not eligible"];
+ queue -> blocked [label="expired"];
+ broker -> pending [label="limit placed"];
+ broker -> fill [label="market fill"];
+ broker -> fail;
+ pending -> fill [label="matched position"];
+ fill -> snap -> close;
+ snap -> manage [dir=both,label="request / result",constraint=false];
+ {rank=same;approve;check;blocked}
+ {rank=same;queue;claim}
+ {rank=same;broker}
+ {rank=same;pending;fill;fail}
+ {rank=same;snap;manage}
+ {rank=same;close}
+}

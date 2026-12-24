@@ -1,0 +1,21 @@
+digraph Risk {
+ graph [bgcolor="#F7F8FA", pad=.25, nodesep=.38, ranksep=.55, fontname="DejaVu Sans", label="Risk layers | example of per-account fan-out", labelloc=t, fontsize=18, fontcolor="#223345"];
+ node [shape=box, style="rounded,filled", color="#52687B", fillcolor="#E0EAF2", fontname="DejaVu Sans", fontsize=12, margin=".20,.13"];
+ edge [color="#637789", fontname="DejaVu Sans", fontsize=10, arrowsize=.75];
+ signal [label="One approved trade idea\nIndependent account decisions"];
+ a [label="Account A\nRisk headroom available",fillcolor="#E4EDE4"];
+ b [label="Account B\nPosition limit reached",fillcolor="#F6E5E1"];
+ c [label="Account C\nEligibility + smaller budget",fillcolor="#E4EDE4"];
+ gate [label="Account-specific gates\nHalt • news • exposure • daily limits"];
+ cap [label="Sizing / allowed risk\nContract value, step, caps"];
+ min [label="Broker minimum too large\nSkip, don't force exposure",fillcolor="#F6E5E1"];
+ result [label="Eligible volume\nBroker validation still required",fillcolor="#E4EDE4"];
+ block [label="Blocked\nDo not queue",fillcolor="#F6E5E1"];
+ signal -> a; signal -> b; signal -> c;
+ a -> gate; c -> gate; b -> block;
+ gate -> cap [label="pass"]; gate -> block [label="fail"];
+ cap -> min [label="cannot fit"]; cap -> result [label="fits"];
+ {rank=same;a;b;c}
+ {rank=same;gate;block}
+ {rank=same;min;result}
+}

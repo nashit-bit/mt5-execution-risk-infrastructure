@@ -1,0 +1,60 @@
+{
+  "mode": "offline synthetic illustration",
+  "decisions": [
+    {
+      "account": "DEMO-A",
+      "status": "eligible",
+      "volume": "0.16",
+      "approved_budget": "80",
+      "estimated_loss": "80"
+    },
+    {
+      "account": "DEMO-B",
+      "status": "blocked",
+      "reason": "position_limit"
+    },
+    {
+      "account": "DEMO-C",
+      "status": "eligible",
+      "volume": "0.10",
+      "approved_budget": "50",
+      "estimated_loss": "50"
+    }
+  ],
+  "second_poll_empty": true,
+  "duplicate_result_ignored": true,
+  "before_pending_fill": [
+    {
+      "account": "DEMO-A",
+      "intent": "example-01",
+      "kind": "order",
+      "state": "filled"
+    },
+    {
+      "account": "DEMO-C",
+      "intent": "example-01",
+      "kind": "order",
+      "state": "pending"
+    }
+  ],
+  "final_states": [
+    {
+      "account": "DEMO-A",
+      "intent": "example-01",
+      "kind": "order",
+      "state": "filled"
+    },
+    {
+      "account": "DEMO-C",
+      "intent": "example-01",
+      "kind": "order",
+      "state": "filled"
+    },
+    {
+      "account": "DEMO-A",
+      "intent": "close-01",
+      "kind": "management",
+      "state": "done"
+    }
+  ]
+}
