@@ -82,7 +82,7 @@ The demonstration routes three fictional accounts, records an accepted market-st
 - [Architecture, data boundaries and failure handling](docs/ARCHITECTURE.md)
 - [Offline demonstration](demo.py) and [regression tests](tests/test_demo.py)
 - Editable diagram sources: [system](docs/architecture.dot), [lifecycle](docs/lifecycle.dot), [risk](docs/risk.dot)
-- [Interactive portfolio case study](https://tradesquire-labs.royal-seal-7570.chatgpt.site/mt5/)
+- [Interactive portfolio case study](https://tradesquire.ai/mt5/)
 
 ## Confidentiality and scope
 
